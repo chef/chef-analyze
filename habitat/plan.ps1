@@ -3,9 +3,7 @@ $pkg_origin="chef"
 $pkg_description="A CLI to analyze artifacts from a Chef Infra Server"
 $pkg_maintainer="Chef Software Inc. <support@chef.io>"
 $pkg_bin_dirs=@("bin")
-$pkg_build_deps=@("core/go27/1.27.5")
-# Habitat resolves all core dependencies from the refresh channel.
-$Env:HAB_REFRESH_CHANNEL="stable-20261214"
+$pkg_build_deps=@("core/go27")
 
 function pkg_version {
   Get-Content "$SRC_PATH/VERSION"

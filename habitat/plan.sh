@@ -3,10 +3,8 @@ pkg_origin=chef
 pkg_description="A CLI to analyze artifacts from a Chef Infra Server"
 pkg_maintainer="Chef Software Inc. <support@chef.io>"
 pkg_bin_dirs=(bin)
-pkg_deps=(core/glibc core/go27/1.27.5 core/gcc)
+pkg_deps=(core/glibc core/go27 core/gcc)
 
-# Habitat resolves all core dependencies from the refresh channel.
-export HAB_REFRESH_CHANNEL="stable-20261214"
 
 pkg_version() {
   cat "$SRC_PATH/VERSION"

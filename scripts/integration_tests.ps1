@@ -5,11 +5,8 @@ $ErrorActionPreference = "Stop"
 $Env:GOFLAGS = "-mod=vendor"
 
 ECHO "-- Installing Golang"
-hab pkg install --ignore-local -c stable-20261214 core/go27/1.27.5
+hab pkg install -b core/go27
 If ($LastExitCode -ne 0) { Exit $LastExitCode }
-$GoPkgPath = hab pkg path core/go27/1.27.5
-If ($LastExitCode -ne 0) { Exit $LastExitCode }
-$Env:PATH = "$GoPkgPath\bin;$Env:PATH"
 
 ECHO "-- Building chef-analyze EXE"
 go build -o bin\chef-analyze_windows.exe

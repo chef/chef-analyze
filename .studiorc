@@ -19,18 +19,11 @@ export GOBIN=/src/bin
 # Make 'go installed' binaries available in the PATH
 export PATH="$GOBIN:$PATH"
 
-function install_project_go() {
-  hab pkg install --ignore-local -c stable-20261214 core/go27/1.27.5 || return 1
-  local go_pkg_path
-  go_pkg_path="$(hab pkg path core/go27/1.27.5)" || return 1
-  export PATH="$go_pkg_path/bin:$PATH"
-}
-
 document "build_cross_platform" <<DOC
   Build the $pkg_name binary for all supported platforms
 DOC
 function build_cross_platform() {
-  install_project_go || return 1
+  install_if_missing core/go27 go
   install_if_missing core/gox gox
   install_if_missing core/gcc gcc
   ( cd /src || return 1
@@ -55,7 +48,7 @@ document "update_deps" <<DOC
   update_deps github.com/chef/go-libs@main
 DOC
 function update_deps() {
-  install_project_go || return 1
+  install_if_missing core/go27 go
   install_if_missing core/git git
   ( cd /src || return 1
     GOFLAGS="" go get -u "$@"
@@ -67,7 +60,7 @@ document "gocode_generation" <<DOC
   Run 'go generate' for code generation
 DOC
 function gocode_generation() {
-  install_project_go || return 1
+  install_if_missing core/go27 go
   ( cd /src || return 1
     go generate ./...
   )
@@ -77,7 +70,7 @@ document "unit_tests" <<DOC
   Run unit tests (go-based)
 DOC
 function unit_tests() {
-  install_project_go || return 1
+  install_if_missing core/go27 go
   install_if_missing core/gcc gcc
 
   log_line "Running unit tests"
@@ -111,7 +104,7 @@ function code_coverage() {
 
 # run integraiton tests
 function integration_tests() {
-  install_project_go || return 1
+  install_if_missing core/go27 go
   install_if_missing core/gcc gcc
 
   log_line "Building cross-platform binaries"
